@@ -1,115 +1,51 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0a1f4f">
-<title>Rapor - Halaman Depan</title>
-
-<!-- Ikon tab: diisi otomatis dari foto profil GitHub (lihat GH_USER di bawah) -->
-<link id="fav" rel="icon" type="image/png" href="">
-<link id="fav2" rel="apple-touch-icon" href="">
-
-<style>
-:root{--ink:#0a1f4f;--blue:#2563eb;--sky:#38bdf8}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:#0a1f4f;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:#fff;overflow:hidden}
-
-/* Layar pembuka */
-#splash{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
-  background:linear-gradient(135deg,#061641,#0f3590 55%,#1d4ed8);background-size:200% 200%;animation:gm 12s ease infinite;transition:opacity .6s ease,visibility .6s}
-#splash.off{opacity:0;visibility:hidden}
-#splash .logo{width:92px;height:92px;border-radius:24px;background:#fff;padding:6px;box-shadow:0 18px 40px -10px rgba(0,0,0,.5);animation:pop .7s cubic-bezier(.3,1.6,.5,1) both,float 4s ease-in-out .7s infinite}
-#splash .logo img{width:100%;height:100%;border-radius:18px;object-fit:cover;display:block}
-#splash h1{font-size:1.35rem;font-weight:800;animation:up .7s ease .2s both}
-#splash p{font-size:.9rem;color:#c7d8f5;animation:up .7s ease .35s both}
-.bar{width:180px;height:4px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden;animation:up .7s ease .5s both}
-.bar i{display:block;height:100%;width:40%;border-radius:99px;background:linear-gradient(90deg,var(--sky),#fff);animation:slide 1.2s ease-in-out infinite}
-.orb{position:absolute;border-radius:50%;filter:blur(45px);opacity:.45;pointer-events:none}
-.o1{width:280px;height:280px;background:#38bdf8;top:-80px;right:-60px;animation:drift 9s ease-in-out infinite}
-.o2{width:220px;height:220px;background:#6366f1;bottom:-60px;left:-50px;animation:drift 11s ease-in-out infinite reverse}
-
-/* Bingkai aplikasi */
-#app{position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff;opacity:0;transition:opacity .6s ease}
-#app.on{opacity:1}
-
-/* Tombol bantuan (jika tampilan tidak muncul) */
-#help{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);z-index:10;opacity:0;visibility:hidden;
-  display:flex;align-items:center;gap:10px;padding:10px 12px 10px 16px;border-radius:14px;background:rgba(10,31,79,.92);backdrop-filter:blur(8px);
-  box-shadow:0 18px 40px -12px rgba(0,0,0,.5);font-size:.85rem;transition:all .5s cubic-bezier(.2,.8,.2,1);max-width:calc(100% - 24px)}
-#help.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
-#help a{color:#fff;text-decoration:none;font-weight:700;padding:8px 14px;border-radius:10px;background:linear-gradient(135deg,#3b82f6,#1d4ed8);white-space:nowrap}
-#help a:hover{filter:brightness(1.1)}
-#help button{background:none;border:0;color:#c7d8f5;font-size:1.1rem;cursor:pointer;padding:2px 6px}
-
-@keyframes gm{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
-@keyframes drift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,-26px) scale(1.12)}}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
-@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-@keyframes slide{0%{transform:translateX(-120%)}100%{transform:translateX(320%)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Halaman Depan Rapor</title>
+  <link rel="icon" type="image/png" href="https://github.com/pak-yo.png">
+  <meta name="description" content="Aplikasi Halaman Depan Rapor">
+  <meta name="theme-color" content="#0f172a">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    html,body{width:100%;height:100%;overflow:hidden;font-family:Arial,sans-serif;background:#f1f5f9}
+    .app-container{position:fixed;inset:0;width:100%;height:100%;background:#fff}
+    .app-frame{display:block;width:100%;height:100%;border:0}
+    .loading{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#334155;background:#f8fafc;z-index:1;transition:opacity .3s ease}
+    .spinner{width:42px;height:42px;border:4px solid #cbd5e1;border-top-color:#2563eb;border-radius:50%;animation:spin .8s linear infinite}
+    .loading p{font-size:14px}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @media(max-width:600px){.loading p{font-size:12px}}
+    @media(prefers-reduced-motion:reduce){.spinner{animation:none}}
+  </style>
 </head>
 <body>
-
-<div id="splash" role="status" aria-live="polite">
-  <i class="orb o1"></i><i class="orb o2"></i>
-  <div class="logo"><img id="logoImg" alt="Logo" src=""></div>
-  <h1>Rapor - Halaman Depan</h1>
-  <p>Sedang membuka aplikasi...</p>
-  <div class="bar"><i></i></div>
-</div>
-
-<iframe id="app" title="Rapor - Halaman Depan" allow="clipboard-write; fullscreen" referrerpolicy="no-referrer-when-downgrade"></iframe>
-
-<div id="help" role="alert">
-  <span>Tampilan belum muncul?</span>
-  <a id="direct" href="#" target="_top" rel="noopener">Buka langsung</a>
-  <button type="button" aria-label="Tutup" onclick="this.parentNode.classList.remove('on')">✕</button>
-</div>
-
-<script>
-/* ====== PENGATURAN ====== */
-// Username GitHub pemilik logo (ikon tab & logo di layar pembuka).
-// Contoh: jika profil Anda github.com/budi123, isi dengan 'budi123'.
-const GH_USER = 'https://github.com/pak-yo/';
-
-// Link aplikasi Google Apps Script (web app)
-const APP_URL = 'https://script.google.com/a/macros/guru.smp.belajar.id/s/AKfycbyz6Pwqec0TBPwzD8UcxfaDk6r8FSV4MvWZOFoN1L0iByO1DUKk3_19pzNPbIpUcMZV/exec';
-
-// 'iframe'  = tampil di dalam halaman ini (ikon tab GitHub tetap terlihat)
-// 'redirect' = langsung pindah ke link Apps Script (ikon tab mengikuti Apps Script)
-const MODE = 'iframe';
-/* ======================== */
-
-const $ = s => document.querySelector(s);
-const avatar = 'https://github.com/' + encodeURIComponent(GH_USER) + '.png?size=128';
-
-// Ikon tab + logo splash dari profil GitHub
-$('#fav').href = avatar;
-$('#fav2').href = avatar;
-$('#logoImg').src = avatar;
-$('#logoImg').onerror = function(){ this.style.display = 'none'; };
-$('#direct').href = APP_URL;
-
-function bukaApp(){
-  const f = $('#app');
-  let done = false;
-  const tampil = () => {
-    if (done) return; done = true;
-    f.classList.add('on');
-    setTimeout(() => $('#splash').classList.add('off'), 150);
-  };
-  f.addEventListener('load', tampil);
-  f.src = APP_URL;
-  // Jika dalam 6 detik belum termuat (mis. login/izin diblokir dalam bingkai), tampilkan tombol bantuan
-  setTimeout(() => { if (!done) $('#help').classList.add('on'); }, 6000);
-  // Pada akhirnya tetap singkirkan splash agar tidak menghalangi
-  setTimeout(() => { $('#splash').classList.add('off'); f.classList.add('on'); }, 9000);
-}
-
-if (MODE === 'redirect') { location.replace(APP_URL); } else { bukaApp(); }
-</script>
+  <main class="app-container">
+    <div class="loading" id="loading" role="status" aria-live="polite">
+      <div class="spinner"></div>
+      <p>Memuat Halaman Depan Rapor...</p>
+    </div>
+    <iframe
+      class="app-frame"
+      id="appFrame"
+      src="https://script.google.com/a/macros/guru.smp.belajar.id/s/AKfycbzJwD0o9vAQ8lcaTxVmAjgbSTN4xorvzpvHT70m1fMpoeAzlVihS3kwkDy44npQ2MLT/exec"
+      title="Aplikasi Halaman Depan Rapor"
+      allow="fullscreen"
+      allowfullscreen
+      loading="eager"
+      referrerpolicy="strict-origin-when-cross-origin">
+    </iframe>
+  </main>
+  <script>
+    (function(){
+      const frame=document.getElementById('appFrame');
+      const loading=document.getElementById('loading');
+      frame.addEventListener('load',function(){
+        loading.style.opacity='0';
+        window.setTimeout(function(){loading.style.display='none'},300);
+      });
+    })();
+  </script>
 </body>
 </html>
