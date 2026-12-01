@@ -3,49 +3,110 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rapor Digital</title>
-  <link rel="icon" type="image/png" href="https://github.com/pak-yo.png">
-  <meta name="description" content="Aplikasi Rapor Digital">
   <meta name="theme-color" content="#0f172a">
+
+  <title>Aplikasi Rapor SMP Negeri 8 Kota Pontianak</title>
+
+  <!-- LOGO TAB BROWSER: FOTO PROFIL GITHUB -->
+  <!-- Ganti USERNAME_GITHUB dengan username GitHub Anda -->
+  <link
+    rel="icon"
+    type="image/png"
+    href="https://github.com/pak-yo.png?size=64"
+  >
+
+  <link
+    rel="apple-touch-icon"
+    href="https://github.com/pak-yo.png?size=180"
+  >
+
+  <meta
+    name="description"
+    content="Aplikasi Rapor SMP Negeri 8 Kota Pontianak"
+  >
+
   <style>
-    *{margin:0;padding:0;box-sizing:border-box}
-    html,body{width:100%;height:100%;overflow:hidden;font-family:Arial,sans-serif;background:#f1f5f9}
-    .app-container{position:fixed;inset:0;width:100%;height:100%;background:#fff}
-    .app-frame{display:block;width:100%;height:100%;border:0}
-    .loading{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#334155;background:#f8fafc;z-index:1;transition:opacity .3s ease}
-    .spinner{width:42px;height:42px;border:4px solid #cbd5e1;border-top-color:#2563eb;border-radius:50%;animation:spin .8s linear infinite}
-    .loading p{font-size:14px}
-    @keyframes spin{to{transform:rotate(360deg)}}
-    @media(max-width:600px){.loading p{font-size:12px}}
-    @media(prefers-reduced-motion:reduce){.spinner{animation:none}}
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background: #0f172a;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Arial, sans-serif;
+      color: white;
+    }
+
+    .loading {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .spinner {
+      width: 45px;
+      height: 45px;
+      border: 4px solid #334155;
+      border-top-color: #3b82f6;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    h2 {
+      font-size: 17px;
+      font-weight: 600;
+    }
+
+    p {
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
   </style>
 </head>
+
 <body>
-  <main class="app-container">
-    <div class="loading" id="loading" role="status" aria-live="polite">
-      <div class="spinner"></div>
-      <p>Memuat Rapor Digital...</p>
-    </div>
-    <iframe
-      class="app-frame"
-      id="appFrame"
-      src="https://script.google.com/a/macros/guru.smp.belajar.id/s/AKfycbygm1w1y6PaLp98LXLbCgkXsV0cl_ZLOk7MFySSzZubYGUi4YOIP-7AfR7KJ4bR7Sip/exec"
-      title="Aplikasi Rapor Digital"
-      allow="fullscreen"
-      allowfullscreen
-      loading="eager"
-      referrerpolicy="strict-origin-when-cross-origin">
-    </iframe>
+
+  <main class="loading">
+    <div class="spinner"></div>
+
+    <h2>Membuka Aplikasi Rapor</h2>
+
+    <p>Mohon tunggu sebentar...</p>
   </main>
+
   <script>
-    (function(){
-      const frame=document.getElementById('appFrame');
-      const loading=document.getElementById('loading');
-      frame.addEventListener('load',function(){
-        loading.style.opacity='0';
-        window.setTimeout(function(){loading.style.display='none'},300);
-      });
+    (function () {
+      "use strict";
+
+      const APP_URL =
+        "https://script.google.com/a/macros/guru.smp.belajar.id/s/AKfycby9IUdjJ-2AK-ZGsuq2WPTm3gNskaJPYePkINmp2SrKw10yAzZiexX2wUEzBD41ICc/exec";
+
+      // Langsung membuka aplikasi Google Apps Script
+      // Tanpa menampilkan link tujuan pada halaman GitHub
+      window.location.replace(APP_URL);
+
     })();
   </script>
+
 </body>
-</html>
+</html> link googleappscrip nya masih tampil
