@@ -6,12 +6,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0f172a">
 
-  <title>Membuka Aplikasi Rapor...</title>
+  <title>Aplikasi Rapor SMP Negeri 8 Kota Pontianak</title>
 
-  <!-- Pengalihan otomatis -->
+  <!-- LOGO TAB BROWSER: FOTO PROFIL GITHUB -->
+  <!-- Ganti USERNAME_GITHUB dengan username GitHub Anda -->
+  <link
+    rel="icon"
+    type="image/png"
+    href="https://github.com/USERNAME_GITHUB.png?size=64"
+  >
+
+  <link
+    rel="apple-touch-icon"
+    href="https://github.com/USERNAME_GITHUB.png?size=180"
+  >
+
   <meta
-    http-equiv="refresh"
-    content="0;url=https://script.google.com/a/macros/guru.smp.belajar.id/s/AKfycby9IUdjJ-2AK-ZGsuq2WPTm3gNskaJPYePkINmp2SrKw10yAzZiexX2wUEzBD41ICc/exec">
+    name="description"
+    content="Aplikasi Rapor SMP Negeri 8 Kota Pontianak"
+  >
 
   <style>
     * {
@@ -20,23 +33,29 @@
       box-sizing: border-box;
     }
 
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background: #0f172a;
+    }
+
     body {
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
       font-family: Arial, sans-serif;
-      background: #0f172a;
       color: white;
-      text-align: center;
-      padding: 20px;
     }
 
     .loading {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 18px;
+      justify-content: center;
+      gap: 16px;
+      text-align: center;
+      padding: 20px;
     }
 
     .spinner {
@@ -45,25 +64,23 @@
       border: 4px solid #334155;
       border-top-color: #3b82f6;
       border-radius: 50%;
-      animation: spin .8s linear infinite;
+      animation: spin 0.7s linear infinite;
     }
 
     h2 {
-      font-size: 19px;
+      font-size: 17px;
+      font-weight: 600;
     }
 
     p {
+      font-size: 13px;
       color: #cbd5e1;
-      font-size: 13px;
-    }
-
-    a {
-      color: #60a5fa;
-      font-size: 13px;
     }
 
     @keyframes spin {
-      to { transform: rotate(360deg); }
+      to {
+        transform: rotate(360deg);
+      }
     }
   </style>
 </head>
@@ -73,20 +90,22 @@
   <main class="loading">
     <div class="spinner"></div>
 
-    <h2>Membuka Halaman Depan Rapor</h2>
+    <h2>Membuka Aplikasi Rapor</h2>
 
-    <p>Mohon tunggu, Anda sedang dialihkan ke aplikasi...</p>
-
-    <a href="https://script.google.com/a/macros/guru.smp.belajar.id/s/AKfycby9IUdjJ-2AK-ZGsuq2WPTm3gNskaJPYePkINmp2SrKw10yAzZiexX2wUEzBD41ICc/exec">
-      Klik di sini jika tidak dialihkan otomatis
-    </a>
+    <p>Mohon tunggu sebentar...</p>
   </main>
 
   <script>
-    (function() {
-      const APP_URL = "https://script.google.com/a/macros/guru.smp.belajar.id/s/AKfycby9IUdjJ-2AK-ZGsuq2WPTm3gNskaJPYePkINmp2SrKw10yAzZiexX2wUEzBD41ICc/exec";
+    (function () {
+      "use strict";
 
+      const APP_URL =
+        "https://script.google.com/a/macros/guru.smp.belajar.id/s/AKfycby9IUdjJ-2AK-ZGsuq2WPTm3gNskaJPYePkINmp2SrKw10yAzZiexX2wUEzBD41ICc/exec";
+
+      // Langsung membuka aplikasi Google Apps Script
+      // Tanpa menampilkan link tujuan pada halaman GitHub
       window.location.replace(APP_URL);
+
     })();
   </script>
 
